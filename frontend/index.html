@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title> quizzzzzzzzzzzzzzzzzzz</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-row">
+          <div>
+            <h1>🎯 Demo quizzzz </h1>
+            <p class="subtitle">
+              89898989898989
+            </p>
+          </div>
+          <div class="header-user"> 
+            <span id="user-label">Chưa đăng nhập</span>
+            <button id="logout" class="btn-outline" style="display:none">
+              Đăng xuất
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- AUTH BOX -->
+      <div id="auth-box" class="card" style="margin-bottom:16px">
+        <h3 class="card-title">Đăng ký / Đăng nhập</h3>
+        <div class="row">
+          <input id="name" placeholder="Tên" />
+          <input id="email" placeholder="Email" />
+          <input id="password" type="password" placeholder="Mật khẩu" />
+        </div>
+        <div class="row" style="margin:8px 0">
+          <label>
+            <input type="radio" name="role" value="student" checked />
+            Học sinh
+          </label>
+          <label style="margin-left:12px">
+            <input type="radio" name="role" value="teacher" /> Giáo viên
+          </label>
+        </div>
+        <div class="row">
+          <button id="register" class="btn-primary">Đăng ký</button>
+          <button id="login" class="btn-outline">Đăng nhập</button>
+        </div>
+      </div>
+
+      <!-- TEACHER PANEL -->
+      <div id="teacher-panel" class="card">
+        <h3 class="card-title">👩‍🏫 Khu giáo viên</h3>
+
+        <div class="teacher-grid">
+          <!-- Cột 1 -->
+          <div class="box control-panel">
+              <!-- Quiz & điều khiển -->
+              <section class="teacher-section">
+                  <h4 class="section-title">Quiz &amp; điều khiển</h4>
+                  <div class="row">
+                      <input
+                          id="t-quiz-id"
+                          placeholder="Mã quiz (VD: bai1)"
+                          autocomplete="off"
+                      />
+                      <input
+                          id="t-quiz-title"
+                          placeholder="Tiêu đề quiz"
+                          autocomplete="off"
+                      />
+                      <input
+                          id="t-quiz-timelimit"
+                          type="number"
+                          min="0"
+                          placeholder="Thời gian làm bài (phút)"
+                          style="margin-left:8px; max-width:160px;"
+                      />
+                  </div>
+                  <div class="row row-buttons">
+                      <button id="t-create-quiz" class="btn-primary">
+                          Tạo Quiz
+                      </button>
+                      <button id="t-start-quiz" class="btn-outline">
+                          Bắt đầu
+                      </button>
+                      <button id="t-stop-quiz" class="btn-outline">
+                          Kết thúc
+                      </button>
+                      <button id="t-refresh" class="btn-outline">
+                          Làm mới
+                      </button>
+                      <button id="t-stop-all" class="btn-danger">
+                          Stop All
+                      </button>
+                  </div>
+              </section>
+          </div>
+
+          <!-- Cột 2 -->
+          <div class="box">
+              <!-- Câu hỏi trong quiz -->
+              <section class="teacher-section">
+                  <h4 class="section-title">Câu hỏi trong quiz</h4>
+                  <div id="quiz-editor" class="subcard">
+                      <div id="editor-questions" class="question-list">
+                          <div class="empty">
+                              Chọn một quiz ở cột bên trái để xem / sửa câu hỏi.
+                          </div>
+                      </div>
+                  </div>
+              </section>
+          </div>
+
+          <!-- Cột 3 -->
+          <div class="box editor-panel">
+              <!-- Thêm / sửa câu hỏi -->
+              <section class="teacher-section">
+                  <h4 class="section-title">Thêm / sửa câu hỏi</h4>
+                  <div class="subcard">
+                      <div class="form-grid">
+                          <div class="full-width">
+                              <label class="field-label">Câu hỏi</label>
+                              <input
+                                  id="new-question"
+                                  placeholder="Nhập nội dung câu hỏi"
+                              />
+                          </div>
+
+                          <div>
+                              <label class="field-label">Đáp án 1</label>
+                              <input id="ans1" placeholder="Đáp án 1" />
+                          </div>
+                          <div>
+                              <label class="field-label">Đáp án 2</label>
+                              <input id="ans2" placeholder="Đáp án 2" />
+                          </div>
+                          <div>
+                              <label class="field-label">Đáp án 3</label>
+                              <input id="ans3" placeholder="Đáp án 3" />
+                          </div>
+                          <div>
+                              <label class="field-label">Đáp án 4</label>
+                              <input id="ans4" placeholder="Đáp án 4" />
+                          </div>
+
+                          <div class="full-width">
+                              <label class="field-label">
+                                  Đáp án đúng (nhập số 1–4)
+                              </label>
+                              <input
+                                  id="correct"
+                                  type="number"
+                                  min="1"
+                                  max="4"
+                                  placeholder="VD: 1"
+                                  style="max-width:140px"
+                              />
+                          </div>
+                      </div>
+
+                      <button id="add-btn" class="btn-primary full-width">
+                          Thêm câu hỏi
+                      </button>
+                  </div>
+              </section>
+          </div>
+        </div>
+
+        <!-- KHỐI QUIZ CỦA BẠN MỚI -->
+        <div class="box quiz-grid-wrapper">
+            <div class="box-title">Quiz của bạn</div>
+            <div id="quiz-grid" class="quiz-grid"></div>
+        </div>
+
+        <!-- Cột 4: Bảng xếp hạng -->
+        <section class="teacher-section">
+          <h4 class="section-title">Bảng xếp hạng</h4>
+          <div class="subcard">
+            <div class="row" style="margin-bottom:8px;">
+              <button id="lb-refresh" class="btn-outline">Cập nhật bảng xếp hạng</button>
+              <button id="lb-reset" class="btn-danger">Xóa bảng xếp hạng</button>
+            </div>
+            <div id="leaderboard" class="leaderboard-table"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- STUDENT PANEL -->
+      <div id="student-panel" class="card">
+        <h3 class="card-title">👨‍🎓 Khu học sinh</h3>
+
+        <div class="row" style="margin-bottom:8px">
+          <button id="s-load-active" class="btn-outline">
+            Xem danh sách quiz đang mở
+          </button>
+        </div>
+
+        <div id="active-quizzes" class="active-list">
+          <!-- danh sách quiz đang active sẽ render ở đây -->
+        </div>
+
+        <div class="subcard" style="margin-top:12px">
+          <h4 class="subcard-title">Tham gia quiz</h4>
+          <div class="row">
+            <input
+              id="s-join-code"
+              placeholder="Nhập mã quiz (VD: bai1)"
+              autocomplete="off"
+            />
+            <button id="s-load-by-code" class="btn-primary">
+              Vào làm bài
+            </button>
+          </div>
+        </div>
+      </div>
+
+     <!-- Khu làm bài -->
+<div id="progress"><div id="progress-bar"></div></div>
+
+<div class="quiz">
+  <h2 id="question" style="display:none"></h2>
+  <div id="answer-buttons" style="display:none"></div>
+
+  <!-- ĐẶT THANH NAVIGATOR Ở ĐÂY -->
+  <div id="question-navigator" class="q-nav" style="display:none"></div>
+
+  <!-- Nút điều hướng -->
+  <div class="nav-buttons">
+    <button id="prev-btn" class="btn-outline" style="display:none">Quay lại</button>
+    <button id="next-btn" class="btn-primary" style="display:none">Câu tiếp theo</button>
+  </div>
+</div>
+
+<!-- Modal kết quả -->
+      <div id="result-modal" class="modal">
+        <div class="modal-content">
+          <h3>Kết quả</h3>
+          <p id="result-text">Bạn đúng 0/0 câu.</p>
+
+          <div class="row" style="margin:8px 0;">
+            <button id="btn-review-wrong" class="btn-outline">Xem lại câu sai</button>
+            <button id="btn-retry" class="btn-outline">Làm lại bài này</button>
+            <button id="btn-back-to-list" class="btn-outline">Quay về danh sách quiz</button>
+          </div>
+
+          <div id="review-wrapper" class="review-wrapper">
+            <div class="review-column">
+                <h4 class="review-title-green">✔ Câu đúng</h4>
+                <div id="review-correct" class="review-list"></div>
+            </div>
+
+            <div class="review-column">
+                <h4 class="review-title-red">✘ Câu sai</h4>
+                <div id="review-wrong" class="review-list"></div>
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <!-- TIMER DISPLAY -->
+      <div id="quiz-timer" style="display:none; font-size:18px; font-weight:600; margin-bottom:10px;"></div>
+    </div>
+  </body>
+</html>
